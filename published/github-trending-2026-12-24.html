@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GitHub 开源日报 - 2026-12-24</title>
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', sans-serif;
+      background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 100%);
+      min-height: 100vh;
+      color: #e0e0e0;
+      padding: 20px;
+      line-height: 1.6;
+    }
+    .container { max-width: 860px; margin: 0 auto; }
+    .header {
+      text-align: center;
+      padding: 40px 20px;
+      background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+      border-radius: 16px;
+      margin-bottom: 30px;
+      box-shadow: 0 8px 32px rgba(56, 239, 125, 0.3);
+    }
+    .header h1 { font-size: 2.2em; font-weight: 700; color: #fff; margin-bottom: 8px; }
+    .header .subtitle { font-size: 1em; color: rgba(255,255,255,0.9); }
+    .header .date-badge {
+      display: inline-block; margin-top: 12px;
+      background: rgba(255,255,255,0.2); padding: 6px 20px;
+      border-radius: 20px; font-size: 0.9em; backdrop-filter: blur(10px);
+    }
+    .meta-bar {
+      display: flex; justify-content: space-between; flex-wrap: wrap;
+      gap: 12px; padding: 16px 20px;
+      background: rgba(255,255,255,0.04);
+      border-radius: 12px; margin-bottom: 24px;
+      font-size: 0.85em;
+    }
+    .meta-bar span { color: #aaa; }
+    .meta-bar strong { color: #4dffd4; }
+    .section-title {
+      font-size: 0.78em; text-transform: uppercase; letter-spacing: 3px;
+      color: #4dffd4; margin: 32px 0 18px; padding-bottom: 8px;
+      border-bottom: 1px solid rgba(77, 255, 212, 0.3);
+    }
+    .repo-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      backdrop-filter: blur(10px);
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .repo-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(77, 255, 212, 0.4);
+    }
+    .repo-card .rank-badge {
+      display: inline-block;
+      width: 32px; height: 32px; line-height: 32px;
+      text-align: center;
+      background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+      color: #0a0e27; font-weight: 800; font-size: 0.95em;
+      border-radius: 8px;
+      margin-right: 12px;
+      vertical-align: middle;
+    }
+    .repo-card h2 {
+      display: inline-block;
+      font-size: 1.18em; font-weight: 600;
+      color: #f0f0f0;
+      vertical-align: middle;
+    }
+    .repo-card .path {
+      font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+      font-size: 0.82em; color: #888;
+      margin: 6px 0 10px 44px;
+    }
+    .repo-card .path a { color: #4dffd4; text-decoration: none; }
+    .repo-card .path a:hover { text-decoration: underline; }
+    .repo-card .summary {
+      color: #d0d0d0;
+      font-size: 0.96em;
+      margin: 8px 0 12px 0;
+      line-height: 1.7;
+    }
+    .tag-row {
+      display: flex; flex-wrap: wrap; gap: 8px;
+      margin-left: 0; margin-top: 10px;
+    }
+    .tag {
+      display: inline-block;
+      padding: 3px 11px;
+      border-radius: 12px;
+      font-size: 0.72em; font-weight: 600;
+      letter-spacing: 0.4px;
+    }
+    .tag-lang {
+      background: rgba(100, 149, 237, 0.18);
+      color: #82b1ff;
+      border: 1px solid rgba(100, 149, 237, 0.3);
+    }
+    .tag-cat {
+      background: rgba(255, 165, 0, 0.18);
+      color: #ffb84d;
+      border: 1px solid rgba(255, 165, 0, 0.3);
+    }
+    .tag-cat-ai {
+      background: rgba(56, 239, 125, 0.18);
+      color: #4dffd4;
+      border: 1px solid rgba(56, 239, 125, 0.3);
+    }
+    .tag-cat-infra {
+      background: rgba(180, 130, 255, 0.18);
+      color: #c69cff;
+      border: 1px solid rgba(180, 130, 255, 0.3);
+    }
+    .tag-cat-tool {
+      background: rgba(255, 99, 132, 0.18);
+      color: #ff8a9e;
+      border: 1px solid rgba(255, 99, 132, 0.3);
+    }
+    .stats-row {
+      display: flex; gap: 18px;
+      margin-top: 10px;
+      font-size: 0.84em;
+      color: #aaa;
+    }
+    .stats-row strong { color: #f0f0f0; }
+    .footer {
+      text-align: center; padding: 30px 20px;
+      color: #888; font-size: 0.82em;
+    }
+    .footer a { color: #4dffd4; text-decoration: none; }
+</style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>📡 GitHub 开源日报</h1>
+      <div class="subtitle">今日热门开源项目速览</div>
+      <div class="date-badge">2026-12-24 · 北京时间</div>
+    </div>
+
+    <div class="meta-bar">
+      <span>📅 数据日期: <strong>2026-12-24</strong></span>
+      <span>🔥 收录项目: <strong>10</strong> 个</span>
+      <span>📊 来源: <strong>github.com/trending</strong></span>
+    </div>
+
+    <div class="section-title">今日精选项目</div>
+
+    <!-- 1 -->
+    <div class="repo-card">
+      <span class="rank-badge">1</span>
+      <h2>跨桌面远程操控的计算机使用智能体工具包：NOCA</h2>
+      <div class="path"><a href="https://github.com/NVIDIA/NOCA">NVIDIA/NOCA</a></div>
+      <p class="summary">从一个终端同时驱动多台桌面环境完成任务的智能体实验工具链。可以在隔离目标机上执行桌面应用、浏览器与终端操作，灵活替换负责规划和执行的模型，并完整记录工具审批、动作轨迹与执行结果，方便复现和调参。适合研究智能体在真实操作系统上的行为边界与管控手段。</p>
+      <div class="tag-row">
+        <span class="tag tag-lang">Python</span>
+        <span class="tag tag-cat-ai">Agent 工具</span>
+        <span class="tag tag-cat-tool">CLI 工具</span>
+        <span class="tag tag-cat-infra">沙箱隔离</span>
+      </div>
+      <div class="stats-row">
+        <span>今日 +<strong>2,957</strong> ⭐</span>
+        <span>累计 <strong>11,233</strong> ⭐</span>
+      </div>
+    </div>
+    <!-- 2 -->
+    <div class="repo-card">
+      <span class="rank-badge">2</span>
+      <h2>面向 AI 编程助手的 UI/UX 设计知识技能包</h2>
+      <div class="path"><a href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill">nextlevelbuilder/ui-ux-pro-max-skill</a></div>
+      <p class="summary">给编码类 AI 助手补上&quot;设计能力&quot;的技能包，内置 194 条设计推理规则与 80 种可检索的界面风格模板。装到 Claude Code 等工具后，可按需求自动产出配色、组件选型与排版建议，把前端生成从&quot;能跑&quot;推向&quot;看得过去&quot;。仓库提供多语言说明与 pip 安装方式。</p>
+      <div class="tag-row">
+        <span class="tag tag-lang">Python</span>
+        <span class="tag tag-cat-ai">AI 技能</span>
+        <span class="tag tag-cat-tool">设计系统</span>
+        <span class="tag tag-cat-tool">前端提效</span>
+      </div>
+      <div class="stats-row">
+        <span>今日 +<strong>1,249</strong> ⭐</span>
+        <span>累计 <strong>168,605</strong> ⭐</span>
+      </div>
+    </div>
+    <!-- 3 -->
+    <div class="repo-card">
+      <span class="rank-badge">3</span>
+      <h2>把网页逆向成类型化 API 客户端</h2>
+      <div class="path"><a href="https://github.com/kalil0321/reverse-api-engineer">kalil0321/reverse-api-engineer</a></div>
+      <p class="summary">输入一个网站和目标，浏览器访问页面并把网络流量抓成 HAR，再由模型据此生成可直接调用的 API 客户端代码。支持 Python、JavaScript/TypeScript、Go、Java、C#、PHP、Ruby、C、PowerShell 等多种目标语言，可与 Claude Code、Codex、Cursor 配合使用。省去手工翻 DevTools、复制 cURL 再拼接客户端的重复劳动。</p>
+      <div class="tag-row">
+        <span class="tag tag-lang">Python</span>
+        <span class="tag tag-cat-tool">开发工具</span>
+        <span class="tag tag-cat-ai">Agent 集成</span>
+        <span class="tag tag-cat-tool">多语言输出</span>
+      </div>
+      <div class="stats-row">
+        <span>今日 +<strong>851</strong> ⭐</span>
+        <span>累计 <strong>8,681</strong> ⭐</span>
+      </div>
+    </div>
+    <!-- 4 -->
+    <div class="repo-card">
+      <span class="rank-badge">4</span>
+      <h2>基于普通 WiFi 的无摄像头空间感知系统</h2>
+      <div class="path"><a href="https://github.com/ruvnet/RuView">ruvnet/RuView</a></div>
+      <p class="summary">把商用 WiFi 信号的 CSI 数据转化为空间感知能力，用于人员存在检测、体动与呼吸等状态估计，全程不依赖摄像头。仓库包含 ESP32 采集固件、定位与姿态估计模型、推理工具链，并给出智能家居等集成示例。适合做无感交互、智能家居感知或隐私友好型空间监控原型的团队。</p>
+      <div class="tag-row">
+        <span class="tag tag-lang">Rust</span>
+        <span class="tag tag-cat-tool">感知技术</span>
+        <span class="tag tag-cat-infra">嵌入式</span>
+        <span class="tag tag-cat-ai">信号处理</span>
+      </div>
+      <div class="stats-row">
+        <span>今日 +<strong>649</strong> ⭐</span>
+        <span>累计 <strong>110,083</strong> ⭐</span>
+      </div>
+    </div>
+    <!-- 5 -->
+    <div class="repo-card">
+      <span class="rank-badge">5</span>
+      <h2>可定制的极简智能体运行框架：Pi</h2>
+      <div class="path"><a href="https://github.com/earendil-works/pi">earendil-works/pi</a></div>
+      <p class="summary">主张&quot;把智能体改成你自己的样子&quot;的轻量 harness，提供统一 LLM API、Agent 主循环、终端 TUI 与编码智能体 CLI。可通过扩展、技能、提示词模板和主题做个性化配置，并打包成分发件共享。既能交互使用，也能以打印/JSON 模式自动化，或通过 RPC 与 TypeScript SDK 集成进自有应用。</p>
+      <div class="tag-row">
+        <span class="tag tag-lang">TypeScript</span>
+        <span class="tag tag-cat-ai">Agent 框架</span>
+        <span class="tag tag-cat-tool">编码 CLI</span>
+        <span class="tag tag-cat-tool">SDK</span>
+      </div>
+      <div class="stats-row">
+        <span>今日 +<strong>526</strong> ⭐</span>
+        <span>累计 <strong>129,001</strong> ⭐</span>
+      </div>
+    </div>
+    <!-- 6 -->
+    <div class="repo-card">
+      <span class="rank-badge">6</span>
+      <h2>阿里开源的混合式代码评审工具</h2>
+      <div class="path"><a href="https://github.com/alibaba/open-code-review">alibaba/open-code-review</a></div>
+      <p class="summary">把确定性流水线与 LLM 智能体结合的代码评审工具，输出精确到行级的评审意见，并内置空指针、线程安全、XSS、SQL 注入等常见缺陷的多语言规则集。支持在 CI 与多款 AI 编程工具中以插件形式接入，适合作为团队代码质量门禁的补充层。</p>
+      <div class="tag-row">
+        <span class="tag tag-lang">Go</span>
+        <span class="tag tag-cat-tool">代码质量</span>
+        <span class="tag tag-cat-ai">LLM 协作</span>
+        <span class="tag tag-cat-infra">工程效能</span>
+      </div>
+      <div class="stats-row">
+        <span>今日 +<strong>414</strong> ⭐</span>
+        <span>累计 <strong>60,404</strong> ⭐</span>
+      </div>
+    </div>
+    <!-- 7 -->
+    <div class="repo-card">
+      <span class="rank-badge">7</span>
+      <h2>Web 端 3D 渲染库：three.js</h2>
+      <div class="path"><a href="https://github.com/mrdoob/three.js">mrdoob/three.js</a></div>
+      <p class="summary">Web 3D 领域的事实标准库，提供场景图、材质、几何体、纹理以及 WebGL/WebGPU/WebXR 渲染管线封装。生态成熟、示例丰富，是做数据可视化、虚拟展厅、在线游戏和空间界面最省力的起点。本次以稳定的小幅增量回到榜单，属于长期在榜的基础设施型项目。</p>
+      <div class="tag-row">
+        <span class="tag tag-lang">JavaScript</span>
+        <span class="tag tag-cat-tool">3D 引擎</span>
+        <span class="tag tag-cat-tool">可视化</span>
+        <span class="tag tag-cat-infra">Web 标准</span>
+      </div>
+      <div class="stats-row">
+        <span>今日 +<strong>150</strong> ⭐</span>
+        <span>累计 <strong>122,312</strong> ⭐</span>
+      </div>
+    </div>
+    <!-- 8 -->
+    <div class="repo-card">
+      <span class="rank-badge">8</span>
+      <h2>可视化工作流自动化平台：n8n</h2>
+      <div class="path"><a href="https://github.com/n8n-io/n8n">n8n-io/n8n</a></div>
+      <p class="summary">节点式低代码工作流平台，兼顾拖拽配置与自定义代码两种方式，内置 400+ 集成并支持完全自托管部署。近两年补齐了原生 AI 能力以及 MCP 客户端/服务端支持，可把外部 API、模型服务与内部系统串成一条可观测、可回溯的自动化链路。</p>
+      <div class="tag-row">
+        <span class="tag tag-lang">TypeScript</span>
+        <span class="tag tag-cat-tool">工作流自动化</span>
+        <span class="tag tag-cat-ai">集成 AI</span>
+        <span class="tag tag-cat-infra">自托管</span>
+      </div>
+      <div class="stats-row">
+        <span>今日 +<strong>139</strong> ⭐</span>
+        <span>累计 <strong>215,161</strong> ⭐</span>
+      </div>
+    </div>
+    <!-- 9 -->
+    <div class="repo-card">
+      <span class="rank-badge">9</span>
+      <h2>高吞吐大模型推理与服务引擎：vLLM</h2>
+      <div class="path"><a href="https://github.com/vllm-project/vllm">vllm-project/vllm</a></div>
+      <p class="summary">以分页式显存管理等机制为核心的高性能推理引擎，能显著提升显存利用率与并发吞吐。支持连续批处理、多种量化方案与多硬件后端，并提供兼容 OpenAI 风格接口的服务层，是自建模型服务时最常用的开源方案之一。</p>
+      <div class="tag-row">
+        <span class="tag tag-lang">Python</span>
+        <span class="tag tag-cat-ai">推理服务</span>
+        <span class="tag tag-cat-infra">GPU 加速</span>
+        <span class="tag tag-cat-tool">服务化</span>
+      </div>
+      <div class="stats-row">
+        <span>今日 +<strong>55</strong> ⭐</span>
+        <span>累计 <strong>99,433</strong> ⭐</span>
+      </div>
+    </div>
+    <!-- 10 -->
+    <div class="repo-card">
+      <span class="rank-badge">10</span>
+      <h2>Go 语言官方仓库</h2>
+      <div class="path"><a href="https://github.com/golang/go">golang/go</a></div>
+      <p class="summary">Go 语言主仓库，包含编译器、运行时、标准库、go 命令行工具与语言规范。编译产物为静态单文件、启动快、标准库覆盖网络与并发，天然适合云原生服务、CLI 工具和中间件编写。本次以小幅增量回到榜单，属于长期稳定的基础语言项目。</p>
+      <div class="tag-row">
+        <span class="tag tag-lang">Go</span>
+        <span class="tag tag-cat-infra">编程语言</span>
+        <span class="tag tag-cat-tool">工程效率</span>
+        <span class="tag tag-cat-infra">云原生</span>
+      </div>
+      <div class="stats-row">
+        <span>今日 +<strong>45</strong> ⭐</span>
+        <span>累计 <strong>138,409</strong> ⭐</span>
+      </div>
+    </div>
+
+    <div class="section-title">编辑点评</div>
+    <div class="repo-card" style="background: rgba(77,255,212,0.04);">
+      <p class="summary">
+        今天的 Trending 主线是"AI 智能体从单点试错走向可交付的工具链"。头部两个项目方向互补：NVIDIA/NOCA 解决的是让智能体安全地操作真实桌面与终端，ui-ux-pro-max-skill 解决的是让智能体输出的界面符合专业设计规范——一个管"能不能安全动手"，一个管"动手之后好不好看"。
+        <br><br>
+        工具侧的信号同样清晰。reverse-api-engineer 把"手工扒接口"这件事直接自动化，alibaba/open-code-review 把静态规则与 LLM 评审拼成一条流水线，两者都指向同一个诉求：把模型接进已有工程流程，而不是另起一套。earendil-works/pi 提供的极简 harness 思路值得留意——不内置子智能体与计划模式，把编排权完全交给使用者，在模型能力快速迭代的当下，这种"薄内核"反而更耐用。
+        <br><br>
+        值得注意的是 RuView 代表的"无摄像头感知"路线：用普通 WiFi 信号做存在与状态估计，在隐私敏感场景里替代视频方案，是一条工程与合规双重友好的技术路径。
+        <br><br>
+        另一条线索来自非 AI 项目：three.js、n8n、Go 语言同时在榜，说明基础工具类项目在 Trending 中仍有稳定位置。相比之下，本周榜单依然由 AI 工具主导，但真正被反复使用的是"能装进现有流程的工程件"，而不是演示性项目。
+      </p>
+    </div>
+
+    <div class="footer">
+      <p>本日报由自动抓取 github.com/trending 生成 · 内容仅作开源资讯整理，不构成投资或安全建议</p>
+      <p>仓库: <a href="https://github.com/zxy114/github-trending-daily">zxy114/github-trending-daily</a></p>
+    </div>
+  </div>
+</body>
+</html>
