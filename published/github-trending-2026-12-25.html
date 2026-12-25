@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GitHub 开源日报 · 2026-12-25</title>
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', sans-serif;
+      background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 100%);
+      min-height: 100vh;
+      color: #e0e0e0;
+      padding: 20px;
+      line-height: 1.6;
+    }
+    .container { max-width: 860px; margin: 0 auto; }
+    .header {
+      text-align: center;
+      padding: 40px 20px;
+      background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+      border-radius: 16px;
+      margin-bottom: 30px;
+      box-shadow: 0 8px 32px rgba(56, 239, 125, 0.3);
+    }
+    .header h1 { font-size: 2.2em; font-weight: 700; color: #fff; margin-bottom: 8px; }
+    .header .subtitle { font-size: 1em; color: rgba(255,255,255,0.9); }
+    .header .date-badge {
+      display: inline-block; margin-top: 12px;
+      background: rgba(255,255,255,0.2); padding: 6px 20px;
+      border-radius: 20px; font-size: 0.9em; backdrop-filter: blur(10px);
+    }
+    .meta-bar {
+      display: flex; justify-content: space-between; flex-wrap: wrap;
+      gap: 12px; padding: 16px 20px;
+      background: rgba(255,255,255,0.04);
+      border-radius: 12px; margin-bottom: 24px;
+      font-size: 0.85em;
+    }
+    .meta-bar span { color: #aaa; }
+    .meta-bar strong { color: #4dffd4; }
+    .section-title {
+      font-size: 0.78em; text-transform: uppercase; letter-spacing: 3px;
+      color: #4dffd4; margin: 32px 0 18px; padding-bottom: 8px;
+      border-bottom: 1px solid rgba(77, 255, 212, 0.3);
+    }
+    .repo-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      backdrop-filter: blur(10px);
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .repo-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(77, 255, 212, 0.4);
+    }
+    .repo-card .rank-badge {
+      display: inline-block;
+      width: 32px; height: 32px; line-height: 32px;
+      text-align: center;
+      background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+      color: #0a0e27; font-weight: 800; font-size: 0.95em;
+      border-radius: 8px;
+      margin-right: 12px;
+      vertical-align: middle;
+    }
+    .repo-card h2 {
+      display: inline-block;
+      font-size: 1.18em; font-weight: 600;
+      color: #f0f0f0;
+      vertical-align: middle;
+    }
+    .repo-card .path {
+      font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+      font-size: 0.82em; color: #888;
+      margin: 6px 0 10px 44px;
+    }
+    .repo-card .path a { color: #4dffd4; text-decoration: none; }
+    .repo-card .path a:hover { text-decoration: underline; }
+    .repo-card .summary {
+      color: #d0d0d0;
+      font-size: 0.96em;
+      margin: 8px 0 12px 0;
+      line-height: 1.7;
+    }
+    .tag-row {
+      display: flex; flex-wrap: wrap; gap: 8px;
+      margin-left: 0; margin-top: 10px;
+    }
+    .tag {
+      display: inline-block;
+      padding: 3px 11px;
+      border-radius: 12px;
+      font-size: 0.72em; font-weight: 600;
+      letter-spacing: 0.4px;
+    }
+    .tag-lang {
+      background: rgba(100, 149, 237, 0.18);
+      color: #82b1ff;
+      border: 1px solid rgba(100, 149, 237, 0.3);
+    }
+    .tag-cat {
+      background: rgba(255, 165, 0, 0.18);
+      color: #ffb84d;
+      border: 1px solid rgba(255, 165, 0, 0.3);
+    }
+    .tag-cat-ai {
+      background: rgba(56, 239, 125, 0.18);
+      color: #4dffd4;
+      border: 1px solid rgba(56, 239, 125, 0.3);
+    }
+    .tag-cat-infra {
+      background: rgba(180, 130, 255, 0.18);
+      color: #c69cff;
+      border: 1px solid rgba(180, 130, 255, 0.3);
+    }
+    .tag-cat-tool {
+      background: rgba(255, 99, 132, 0.18);
+      color: #ff8a9e;
+      border: 1px solid rgba(255, 99, 132, 0.3);
+    }
+    .stats-row {
+      display: flex; gap: 18px;
+      margin-top: 10px;
+      font-size: 0.84em;
+      color: #aaa;
+    }
+    .stats-row strong { color: #f0f0f0; }
+    .footer {
+      text-align: center; padding: 30px 20px;
+      color: #888; font-size: 0.82em;
+    }
+    .footer a { color: #4dffd4; text-decoration: none; }
+</style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>GitHub 开源日报</h1>
+      <div class="subtitle">每日精选可落地开源项目，聚焦工具、框架与基础设施</div>
+      <div class="date-badge">2026-12-25 · 北京时间上午 10:00 发布</div>
+    </div>
+    <div class="meta-bar">
+      <span>来源：<strong>github.com/trending</strong></span>
+      <span>入选：<strong>10 / 18</strong> 个仓库</span>
+      <span>筛选标准：<strong>工具优先 · 排除纯学术 · 排除仅 fork</strong></span>
+    </div>
+    <div class="section-title">实用工具</div>
+    <div class="repo-card">
+      <span class="rank-badge">2</span>
+      <h2>跨主机桌面代理控制台</h2>
+      <div class="path"><a href="https://github.com/NVIDIA/NOCA" target="_blank">NVIDIA/NOCA</a></div>
+      <div class="summary">NOCA 让你从单个终端编排多台桌面节点的浏览器与终端操作，配套最小化 agent 运行时，适合自动化测试与多机运维。</div>
+      <div class="tag-row">
+        <span class="tag tag-lang">Python</span>
+        <span class="tag tag-cat-tool">实用工具</span>
+      </div>
+      <div class="stats-row">⭐ <strong>12,357</strong> &nbsp;·&nbsp; 📈 今日 <strong style="color:#ff8a9e">+1,669</strong> &nbsp;·&nbsp; 🔗 <a href="https://github.com/NVIDIA/NOCA" target="_blank" style="color:#4dffd4;text-decoration:none">前往仓库</a></div>
+    </div>
+    <div class="repo-card">
+      <span class="rank-badge">4</span>
+      <h2>站点逆向生成类型化 API 客户端</h2>
+      <div class="path"><a href="https://github.com/kalil0321/reverse-api-engineer" target="_blank">kalil0321/reverse-api-engineer</a></div>
+      <div class="summary">它能把公开站点行为反向推导成类型化 API 定义，并输出适配 Claude Code、Cursor 等编码代理可直接调用的客户端。</div>
+      <div class="tag-row">
+        <span class="tag tag-lang">Python</span>
+        <span class="tag tag-cat-tool">实用工具</span>
+      </div>
+      <div class="stats-row">⭐ <strong>10,092</strong> &nbsp;·&nbsp; 📈 今日 <strong style="color:#ff8a9e">+986</strong> &nbsp;·&nbsp; 🔗 <a href="https://github.com/kalil0321/reverse-api-engineer" target="_blank" style="color:#4dffd4;text-decoration:none">前往仓库</a></div>
+    </div>
+    <div class="repo-card">
+      <span class="rank-badge">5</span>
+      <h2>大规模混合式代码审查服务</h2>
+      <div class="path"><a href="https://github.com/alibaba/open-code-review" target="_blank">alibaba/open-code-review</a></div>
+      <div class="summary">OpenCodeReview 用确定性规则管道与 LLM Agent 做并行审查，支持空指针、线程安全、XSS、SQL 注入等内置规则，已在阿里内部大规模验证。</div>
+      <div class="tag-row">
+        <span class="tag tag-lang">Go</span>
+        <span class="tag tag-cat-tool">实用工具</span>
+      </div>
+      <div class="stats-row">⭐ <strong>60,871</strong> &nbsp;·&nbsp; 📈 今日 <strong style="color:#ff8a9e">+444</strong> &nbsp;·&nbsp; 🔗 <a href="https://github.com/alibaba/open-code-review" target="_blank" style="color:#4dffd4;text-decoration:none">前往仓库</a></div>
+    </div>
+    <div class="repo-card">
+      <span class="rank-badge">6</span>
+      <h2>轻量可嵌入 AI 代理运行时</h2>
+      <div class="path"><a href="https://github.com/earendil-works/pi" target="_blank">earendil-works/pi</a></div>
+      <div class="summary">Pi 把统一 LLM 网关、Agent Loop、TUI 与编码代理 CLI 放进一个可嵌入包，适合自托管工具链与 IDE 集成。</div>
+      <div class="tag-row">
+        <span class="tag tag-lang">TypeScript</span>
+        <span class="tag tag-cat-tool">实用工具</span>
+      </div>
+      <div class="stats-row">⭐ <strong>129,420</strong> &nbsp;·&nbsp; 📈 今日 <strong style="color:#ff8a9e">+422</strong> &nbsp;·&nbsp; 🔗 <a href="https://github.com/earendil-works/pi" target="_blank" style="color:#4dffd4;text-decoration:none">前往仓库</a></div>
+    </div>
+    <div class="section-title">基础设施</div>
+    <div class="repo-card">
+      <span class="rank-badge">1</span>
+      <h2>多订阅聚合代理集群</h2>
+      <div class="path"><a href="https://github.com/stablyai/orca" target="_blank">stablyai/orca</a></div>
+      <div class="summary">Orca 提供一个跨桌面的代理调度层，能把多个主流订阅源汇合成统一可管理的 Bot 运行时，支持桌面、移动端与远端实例。</div>
+      <div class="tag-row">
+        <span class="tag tag-lang">TypeScript</span>
+        <span class="tag tag-cat-infra">基础设施</span>
+      </div>
+      <div class="stats-row">⭐ <strong>210,984</strong> &nbsp;·&nbsp; 📈 今日 <strong style="color:#ff8a9e">+3,035</strong> &nbsp;·&nbsp; 🔗 <a href="https://github.com/stablyai/orca" target="_blank" style="color:#4dffd4;text-decoration:none">前往仓库</a></div>
+    </div>
+    <div class="repo-card">
+      <span class="rank-badge">3</span>
+      <h2>编码代理统一控制面板</h2>
+      <div class="path"><a href="https://github.com/pingdotgg/t3code" target="_blank">pingdotgg/t3code</a></div>
+      <div class="summary">T3 Code 提供桌面、网页、iOS 与 Android 客户端，用来管理 Claude Code、Codex 等编码代理的生命周期与任务队列。</div>
+      <div class="tag-row">
+        <span class="tag tag-lang">TypeScript</span>
+        <span class="tag tag-cat-infra">基础设施</span>
+      </div>
+      <div class="stats-row">⭐ <strong>111,057</strong> &nbsp;·&nbsp; 📈 今日 <strong style="color:#ff8a9e">+1,051</strong> &nbsp;·&nbsp; 🔗 <a href="https://github.com/pingdotgg/t3code" target="_blank" style="color:#4dffd4;text-decoration:none">前往仓库</a></div>
+    </div>
+    <div class="repo-card">
+      <span class="rank-badge">8</span>
+      <h2>无容器进程级沙箱运行时</h2>
+      <div class="path"><a href="https://github.com/anthropics/sandbox-runtime" target="_blank">anthropics/sandbox-runtime</a></div>
+      <div class="summary">Sandbox Runtime 在操作系统层面限制文件系统与网络访问，用于约束编码代理、MCP 服务与任意 Bash 命令的执行边界。</div>
+      <div class="tag-row">
+        <span class="tag tag-lang">TypeScript</span>
+        <span class="tag tag-cat-infra">基础设施</span>
+      </div>
+      <div class="stats-row">⭐ <strong>8,395</strong> &nbsp;·&nbsp; 📈 今日 <strong style="color:#ff8a9e">+435</strong> &nbsp;·&nbsp; 🔗 <a href="https://github.com/anthropics/sandbox-runtime" target="_blank" style="color:#4dffd4;text-decoration:none">前往仓库</a></div>
+    </div>
+    <div class="repo-card">
+      <span class="rank-badge">9</span>
+      <h2>AI 代码安全执行沙箱</h2>
+      <div class="path"><a href="https://github.com/pydantic/monty" target="_blank">pydantic/monty</a></div>
+      <div class="summary">Monty 用 Rust 实现受控 Python 沙箱，可在保持 Pydantic 友好接口的前提下，安全执行大模型生成的代码片段。</div>
+      <div class="tag-row">
+        <span class="tag tag-lang">Rust</span>
+        <span class="tag tag-cat-infra">基础设施</span>
+      </div>
+      <div class="stats-row">⭐ <strong>9,877</strong> &nbsp;·&nbsp; 📈 今日 <strong style="color:#ff8a9e">+118</strong> &nbsp;·&nbsp; 🔗 <a href="https://github.com/pydantic/monty" target="_blank" style="color:#4dffd4;text-decoration:none">前往仓库</a></div>
+    </div>
+    <div class="section-title">AI 工具</div>
+    <div class="repo-card">
+      <span class="rank-badge">7</span>
+      <h2>本地优先会议纪要工具</h2>
+      <div class="path"><a href="https://github.com/fastrepl/anarlog" target="_blank">fastrepl/anarlog</a></div>
+      <div class="summary">Anarlog 把会议录音转成本地可搜索知识库，数据落在 SQLite，自带结构化摘要与行动项提取，适合隐私敏感团队。</div>
+      <div class="tag-row">
+        <span class="tag tag-lang">Rust</span>
+        <span class="tag tag-cat-ai">AI 工具</span>
+      </div>
+      <div class="stats-row">⭐ <strong>14,202</strong> &nbsp;·&nbsp; 📈 今日 <strong style="color:#ff8a9e">+373</strong> &nbsp;·&nbsp; 🔗 <a href="https://github.com/fastrepl/anarlog" target="_blank" style="color:#4dffd4;text-decoration:none">前往仓库</a></div>
+    </div>
+    <div class="repo-card">
+      <span class="rank-badge">10</span>
+      <h2>双语 AI 新闻雷达</h2>
+      <div class="path"><a href="https://github.com/Thysrael/Horizon" target="_blank">Thysrael/Horizon</a></div>
+      <div class="summary">Horizon 自动采集并过滤新闻源，生成中英文双语简报，支持自定义兴趣词与定时推送，适合个人知识管理。</div>
+      <div class="tag-row">
+        <span class="tag tag-lang">Python</span>
+        <span class="tag tag-cat-ai">AI 工具</span>
+      </div>
+      <div class="stats-row">⭐ <strong>17,002</strong> &nbsp;·&nbsp; 📈 今日 <strong style="color:#ff8a9e">+361</strong> &nbsp;·&nbsp; 🔗 <a href="https://github.com/Thysrael/Horizon" target="_blank" style="color:#4dffd4;text-decoration:none">前往仓库</a></div>
+    </div>
+    <div class="section-title">编辑点评</div>
+    <div class="repo-card">
+      <p class="summary">今日趋势集中在三个方向：<strong>代理运行时</strong>（Orca / T3 Code / NOCA）、<strong>开发基础设施</strong>（OpenCodeReview / Sandbox Runtime / Monty），以及 <strong>本地化智能工具</strong>（Anarlog / Horizon / Reverse API Engineer）。如果你正在选型代理调度或强化代码安全边界，今天的榜单值得优先关注。</p>
+    </div>
+    <div class="footer">
+      由 GitHub Trending 自动整理 · 数据以各仓库 README 与公开元数据为准 · <a href="https://github.com/zxy114/github-trending-daily" target="_blank">归档仓库</a>
+    </div>
+  </div>
+</body>
+</html>
