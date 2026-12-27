@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GitHub 开源日报 · 2026-12-27</title>
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', sans-serif;
+      background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 100%);
+      min-height: 100vh;
+      color: #e0e0e0;
+      padding: 20px;
+      line-height: 1.6;
+    }
+    .container { max-width: 860px; margin: 0 auto; }
+    .header {
+      text-align: center;
+      padding: 40px 20px;
+      background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+      border-radius: 16px;
+      margin-bottom: 30px;
+      box-shadow: 0 8px 32px rgba(56, 239, 125, 0.3);
+    }
+    .header h1 { font-size: 2.2em; font-weight: 700; color: #fff; margin-bottom: 8px; }
+    .header .subtitle { font-size: 1em; color: rgba(255,255,255,0.9); }
+    .header .date-badge {
+      display: inline-block; margin-top: 12px;
+      background: rgba(255,255,255,0.2); padding: 6px 20px;
+      border-radius: 20px; font-size: 0.9em; backdrop-filter: blur(10px);
+    }
+    .meta-bar {
+      display: flex; justify-content: space-between; flex-wrap: wrap;
+      gap: 12px; padding: 16px 20px;
+      background: rgba(255,255,255,0.04);
+      border-radius: 12px; margin-bottom: 24px;
+      font-size: 0.85em;
+    }
+    .meta-bar span { color: #aaa; }
+    .meta-bar strong { color: #4dffd4; }
+    .section-title {
+      font-size: 0.78em; text-transform: uppercase; letter-spacing: 3px;
+      color: #4dffd4; margin: 32px 0 18px; padding-bottom: 8px;
+      border-bottom: 1px solid rgba(77, 255, 212, 0.3);
+    }
+    .repo-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      backdrop-filter: blur(10px);
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .repo-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(77, 255, 212, 0.4);
+    }
+    .repo-card .rank-badge {
+      display: inline-block;
+      width: 32px; height: 32px; line-height: 32px;
+      text-align: center;
+      background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+      color: #0a0e27; font-weight: 800; font-size: 0.95em;
+      border-radius: 8px;
+      margin-right: 12px;
+      vertical-align: middle;
+    }
+    .repo-card h2 {
+      display: inline-block;
+      font-size: 1.18em; font-weight: 600;
+      color: #f0f0f0;
+      vertical-align: middle;
+    }
+    .repo-card .path {
+      font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+      font-size: 0.82em; color: #888;
+      margin: 6px 0 10px 44px;
+    }
+    .repo-card .path a { color: #4dffd4; text-decoration: none; }
+    .repo-card .path a:hover { text-decoration: underline; }
+    .repo-card .summary {
+      color: #d0d0d0;
+      font-size: 0.96em;
+      margin: 8px 0 12px 0;
+      line-height: 1.7;
+    }
+    .tag-row {
+      display: flex; flex-wrap: wrap; gap: 8px;
+      margin-left: 0; margin-top: 10px;
+    }
+    .tag {
+      display: inline-block;
+      padding: 3px 11px;
+      border-radius: 12px;
+      font-size: 0.72em; font-weight: 600;
+      letter-spacing: 0.4px;
+    }
+    .tag-lang {
+      background: rgba(100, 149, 237, 0.18);
+      color: #82b1ff;
+      border: 1px solid rgba(100, 149, 237, 0.3);
+    }
+    .tag-cat {
+      background: rgba(255, 165, 0, 0.18);
+      color: #ffb84d;
+      border: 1px solid rgba(255, 165, 0, 0.3);
+    }
+    .tag-cat-ai {
+      background: rgba(56, 239, 125, 0.18);
+      color: #4dffd4;
+      border: 1px solid rgba(56, 239, 125, 0.3);
+    }
+    .tag-cat-infra {
+      background: rgba(180, 130, 255, 0.18);
+      color: #c69cff;
+      border: 1px solid rgba(180, 130, 255, 0.3);
+    }
+    .tag-cat-tool {
+      background: rgba(255, 99, 132, 0.18);
+      color: #ff8a9e;
+      border: 1px solid rgba(255, 99, 132, 0.3);
+    }
+    .stats-row {
+      display: flex; gap: 18px;
+      margin-top: 10px;
+      font-size: 0.84em;
+      color: #aaa;
+    }
+    .stats-row strong { color: #f0f0f0; }
+    .footer {
+      text-align: center; padding: 30px 20px;
+      color: #888; font-size: 0.82em;
+    }
+    .footer a { color: #4dffd4; text-decoration: none; }
+</style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>GitHub 开源日报</h1>
+      <div class="subtitle">每日精选可落地开源项目，聚焦工具、框架与基础设施</div>
+      <div class="date-badge">2026-12-27 · 北京时间上午 10:00 发布</div>
+    </div>
+    <div class="meta-bar">
+      <span>来源：<strong>github.com/trending</strong></span>
+      <span>入选：<strong>10 / 15</strong> 个仓库</span>
+      <span>筛选标准：<strong>工具优先 · 排除纯学术 · 排除仅 fork</strong></span>
+    </div>
+    <div class="section-title">实用工具</div>
+<div class="repo-card">
+      <span class="rank-badge">1</span>
+      <h2>站点行为逆向生成类型化 API 客户端</h2>
+      <div class="path"><a href="https://github.com/kalil0321/reverse-api-engineer" target="_blank">kalil0321/reverse-api-engineer</a></div>
+      <div class="summary">Reverse API Engineer 能自动浏览目标站点并把页面行为推导成类型化 API 定义，直接输出适配 Claude Code、Cursor、Codex 等编码代理的客户端代码，减少手工抓包与接口梳理成本。</div>
+      <div class="tag-row">
+        <span class="tag tag-lang" style="background:rgba(53,114,165,0.18);color:#3572A5;border-color:rgba(53,114,165,0.4)">Python</span>
+        <span class="tag tag-cat-tool">实用工具</span>
+      </div>
+      <div class="stats-row">⭐ <strong>12,974</strong> &nbsp;·&nbsp; 📈 今日 <strong style="color:#ff8a9e">+1,380</strong> &nbsp;·&nbsp; 🔗 <a href="https://github.com/kalil0321/reverse-api-engineer" target="_blank" style="color:#4dffd4;text-decoration:none">前往仓库</a></div>
+    </div>
+<div class="repo-card">
+      <span class="rank-badge">2</span>
+      <h2>AI 驱动的双语新闻雷达</h2>
+      <div class="path"><a href="https://github.com/Thysrael/Horizon" target="_blank">Thysrael/Horizon</a></div>
+      <div class="summary">Horizon 把信息源、过滤规则与摘要模型整合成每日简报流水线，同时产出英文与中文版本，适合个人或小团队做持续信息追踪，而非逐条刷站。</div>
+      <div class="tag-row">
+        <span class="tag tag-lang" style="background:rgba(53,114,165,0.18);color:#3572A5;border-color:rgba(53,114,165,0.4)">Python</span>
+        <span class="tag tag-cat-tool">实用工具</span>
+      </div>
+      <div class="stats-row">⭐ <strong>19,679</strong> &nbsp;·&nbsp; 📈 今日 <strong style="color:#ff8a9e">+1,276</strong> &nbsp;·&nbsp; 🔗 <a href="https://github.com/Thysrael/Horizon" target="_blank" style="color:#4dffd4;text-decoration:none">前往仓库</a></div>
+    </div>
+<div class="repo-card">
+      <span class="rank-badge">3</span>
+      <h2>多平台 UI/UX 设计智能辅助</h2>
+      <div class="path"><a href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill" target="_blank">nextlevelbuilder/ui-ux-pro-max-skill</a></div>
+      <div class="summary">该仓库把设计规范、布局策略与组件约束打包成可复用的 AI 技能，可在多平台上生成更一致的界面方案，降低从需求到设计稿的迁移成本。</div>
+      <div class="tag-row">
+        <span class="tag tag-lang" style="background:rgba(53,114,165,0.18);color:#3572A5;border-color:rgba(53,114,165,0.4)">Python</span>
+        <span class="tag tag-cat-tool">实用工具</span>
+      </div>
+      <div class="stats-row">⭐ <strong>173,050</strong> &nbsp;·&nbsp; 📈 今日 <strong style="color:#ff8a9e">+1,299</strong> &nbsp;·&nbsp; 🔗 <a href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill" target="_blank" style="color:#4dffd4;text-decoration:none">前往仓库</a></div>
+    </div>
+<div class="repo-card">
+      <span class="rank-badge">4</span>
+      <h2>PDF 与 Office 文档转 Markdown/JSON 管线</h2>
+      <div class="path"><a href="https://github.com/opendatalab/MinerU" target="_blank">opendatalab/MinerU</a></div>
+      <div class="summary">MinerU 专注于把复杂文档转成 LLM 可消费的结构化格式，支持 OCR、表格提取、公式识别和跨页分段，适合构建知识库或 Agent 文档预处理链路。</div>
+      <div class="tag-row">
+        <span class="tag tag-lang" style="background:rgba(53,114,165,0.18);color:#3572A5;border-color:rgba(53,114,165,0.4)">Python</span>
+        <span class="tag tag-cat-tool">实用工具</span>
+      </div>
+      <div class="stats-row">⭐ <strong>86,374</strong> &nbsp;·&nbsp; 📈 今日 <strong style="color:#ff8a9e">+71</strong> &nbsp;·&nbsp; 🔗 <a href="https://github.com/opendatalab/MinerU" target="_blank" style="color:#4dffd4;text-decoration:none">前往仓库</a></div>
+    </div>
+<div class="repo-card">
+      <span class="rank-badge">5</span>
+      <h2>生成式 UI 开放标准</h2>
+      <div class="path"><a href="https://github.com/thesysdev/openui" target="_blank">thesysdev/openui</a></div>
+      <div class="summary">OpenUI 试图为 AI 生成界面建立可复用的接口规范与组件描述格式，让不同模型和前端框架能用同一套提示词结构产出可渲染界面。</div>
+      <div class="tag-row">
+        <span class="tag tag-lang" style="background:rgba(49,120,198,0.18);color:#3178c6;border-color:rgba(49,120,198,0.4)">TypeScript</span>
+        <span class="tag tag-cat-infra">基础设施</span>
+      </div>
+      <div class="stats-row">⭐ <strong>26,851</strong> &nbsp;·&nbsp; 📈 今日 <strong style="color:#ff8a9e">+938</strong> &nbsp;·&nbsp; 🔗 <a href="https://github.com/thesysdev/openui" target="_blank" style="color:#4dffd4;text-decoration:none">前往仓库</a></div>
+    </div>
+<div class="repo-card">
+      <span class="rank-badge">6</span>
+      <h2>大规模混合式代码审查平台</h2>
+      <div class="path"><a href="https://github.com/alibaba/open-code-review" target="_blank">alibaba/open-code-review</a></div>
+      <div class="summary">OpenCodeReview 把确定性规则管道和 LLM Agent 并行结合，内置空指针、线程安全、XSS、SQL 注入等规则，已在阿里内部完成规模化验证。</div>
+      <div class="tag-row">
+        <span class="tag tag-lang" style="background:rgba(0,173,216,0.18);color:#00ADD8;border-color:rgba(0,173,216,0.4)">Go</span>
+        <span class="tag tag-cat-tool">实用工具</span>
+      </div>
+      <div class="stats-row">⭐ <strong>61,918</strong> &nbsp;·&nbsp; 📈 今日 <strong style="color:#ff8a9e">+433</strong> &nbsp;·&nbsp; 🔗 <a href="https://github.com/alibaba/open-code-review" target="_blank" style="color:#4dffd4;text-decoration:none">前往仓库</a></div>
+    </div>
+<div class="repo-card">
+      <span class="rank-badge">7</span>
+      <h2>组合优化问题求解器</h2>
+      <div class="path"><a href="https://github.com/google/or-tools" target="_blank">google/or-tools</a></div>
+      <div class="summary">OR-Tools 提供路径规划、排班、装箱、网络流等经典优化模型的成熟实现，适合把调度、资源分配一类问题直接嵌入服务或脚本。</div>
+      <div class="tag-row">
+        <span class="tag tag-lang" style="background:rgba(243,75,125,0.18);color:#f34b7d;border-color:rgba(243,75,125,0.4)">C++</span>
+        <span class="tag tag-cat-infra">基础设施</span>
+      </div>
+      <div class="stats-row">⭐ <strong>15,355</strong> &nbsp;·&nbsp; 📈 今日 <strong style="color:#ff8a9e">+207</strong> &nbsp;·&nbsp; 🔗 <a href="https://github.com/google/or-tools" target="_blank" style="color:#4dffd4;text-decoration:none">前往仓库</a></div>
+    </div>
+<div class="repo-card">
+      <span class="rank-badge">8</span>
+      <h2>GitHub 上的 Claude Code 自动化动作</h2>
+      <div class="path"><a href="https://github.com/anthropics/claude-code-action" target="_blank">anthropics/claude-code-action</a></div>
+      <div class="summary">该 Action 让 Claude Code 能以评论、PR 或 issue 事件为触发条件，自动回答问题、审查变更或实施修复，减少人工评审往返。</div>
+      <div class="tag-row">
+        <span class="tag tag-lang" style="background:rgba(49,120,198,0.18);color:#3178c6;border-color:rgba(49,120,198,0.4)">TypeScript</span>
+        <span class="tag tag-cat-tool">实用工具</span>
+      </div>
+      <div class="stats-row">⭐ <strong>11,036</strong> &nbsp;·&nbsp; 📈 今日 <strong style="color:#ff8a9e">+253</strong> &nbsp;·&nbsp; 🔗 <a href="https://github.com/anthropics/claude-code-action" target="_blank" style="color:#4dffd4;text-decoration:none">前往仓库</a></div>
+    </div>
+<div class="repo-card">
+      <span class="rank-badge">9</span>
+      <h2>Pi 编码代理的浏览器控制台</h2>
+      <div class="path"><a href="https://github.com/agegr/pi-web" target="_blank">agegr/pi-web</a></div>
+      <div class="summary">Pi Web 为 pi 提供本地 Web 界面，可浏览和续接会话、查看上下文用量与成本、编辑配置并管理项目文件，降低编码代理的使用门槛。</div>
+      <div class="tag-row">
+        <span class="tag tag-lang" style="background:rgba(49,120,198,0.18);color:#3178c6;border-color:rgba(49,120,198,0.4)">TypeScript</span>
+        <span class="tag tag-cat-tool">实用工具</span>
+      </div>
+      <div class="stats-row">⭐ <strong>9,323</strong> &nbsp;·&nbsp; 📈 今日 <strong style="color:#ff8a9e">+157</strong> &nbsp;·&nbsp; 🔗 <a href="https://github.com/agegr/pi-web" target="_blank" style="color:#4dffd4;text-decoration:none">前往仓库</a></div>
+    </div>
+<div class="repo-card">
+      <span class="rank-badge">10</span>
+      <h2>面向人机协作的可定制设计系统</h2>
+      <div class="path"><a href="https://github.com/meta/astryx" target="_blank">meta/astryx</a></div>
+      <div class="summary">Astryx 是 Meta 推出的开源设计系统，基于 React 19+ 与 StyleX 构建，强调可定制性与 Agent 可读性，适合需要统一 UI 规范又希望灵活扩展的团队。</div>
+      <div class="tag-row">
+        <span class="tag tag-lang" style="background:rgba(49,120,198,0.18);color:#3178c6;border-color:rgba(49,120,198,0.4)">TypeScript</span>
+        <span class="tag tag-cat-infra">基础设施</span>
+      </div>
+      <div class="stats-row">⭐ <strong>37,855</strong> &nbsp;·&nbsp; 📈 今日 <strong style="color:#ff8a9e">+183</strong> &nbsp;·&nbsp; 🔗 <a href="https://github.com/meta/astryx" target="_blank" style="color:#4dffd4;text-decoration:none">前往仓库</a></div>
+    </div>
+    <div class="section-title">编辑点评</div>
+<div class="repo-card">
+      <div class="summary">今天的趋势里有两个信号很明确：一是“把复杂系统打包成可直接调用的客户端或技能”正在成为主流，站点逆向 API 与 UI/UX 设计技能都是典型；二是“降低编码代理的使用门槛”持续升温，从 GitHub Action 到本地 Web 控制台都在把高级能力往前端体验迁移。如果你只挑三个看，建议优先看 OpenUI、Reverse API Engineer 和 OpenCodeReview，它们分别对应界面生成、接口逆向和代码审查三条可立即落地的产品线。</div>
+    </div>
+    <div class="footer">
+      由 GitHub 开源日报自动生成 · 数据来源 <a href="https://github.com/trending" target="_blank">github.com/trending</a> · 部署于 <a href="https://zxy114.github.io/github-trending-daily/published/github-trending-2026-12-27.html" target="_blank">GitHub Pages</a>
+    </div>
+  </div>
+</body>
+</html>
